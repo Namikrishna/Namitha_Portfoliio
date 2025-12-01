@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio - Flip Card Edition</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    
+    <link href="img/favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"> 
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="css/enhanced-sections.css" rel="stylesheet">
+    <link href="flip-styles.css" rel="stylesheet">
+    
+    <style>
+        /* Ensures section titles don't cause large margins in the flip card view */
+        .position-relative { 
+            margin-bottom: 0 !important; 
+        }
+        /* Overrides any default minimum height that might break flip cards */
+        .container-fluid.py-5 {
+            min-height: auto !important;
+        }
+        /* Profile image: limit width so it's visible and doesn't overflow */
+        .profile-img {
+            max-width: 320px;
+            width: 100%;
+            display: block;
+            margin: 0 auto;
+            border: 5px solid rgba(255,255,255,0.12);
+        }
+        /* Make the back-face container positioned so the back button can be placed on top-right */
+        .flipper-face.flipper-back {
+            position: relative;
+            padding: 2rem;
+        }
+        /* Remove dedicated back-button styles (buttons removed from markup) */
+
+    /* Make the site's primary color black instead of Bootstrap blue */
+    .text-primary { color: #000 !important; }
+    .bg-primary { background-color: #000 !important; }
+    /* Borders that use the primary color */
+    .border-primary { border-color: #000 !important; }
+    /* Buttons using primary color -> black */
+    .btn-primary { background-color: #000 !important; border-color: #000 !important; color: #fff !important; }
+    .btn-outline-primary { color: #000 !important; border-color: #000 !important; }
+    /* Service icon background (uses bg-primary) */
+    .service-icon.bg-primary { background-color: #000 !important; }
+
+    /* Hero background image for the welcome section */
+        #home {
+            position: relative;
+            background-image: url('IMAGE/bgm.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        /* Dim overlay so white text remains readable */
+        #home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1;
+        }
+        /* Ensure the container contents render above the overlay */
+        #home .container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="51">
+    <nav class="navbar fixed-top shadow-sm navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-lg-5">
+        <a href="index.html" class="navbar-brand ml-lg-3">
+            <h1 class="m-0 display-5"><span class="text-primary">Port</span>Folio</h1>
+        </a>
+        <button id="modeToggle" class="btn btn-sm btn-secondary mx-3">Switch to Dark Mode</button> 
+
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse px-lg-3" id="navbarCollapse">
+            <div class="navbar-nav m-auto py-0">
+                <a href="#home" class="nav-item nav-link active">Home</a>
+                <a href="#about-card" class="nav-item nav-link">About</a>
+                <a href="#qualification-card" class="nav-item nav-link">Education</a>
+                <a href="#skill-card" class="nav-item nav-link">Skills</a>
+                <a href="#certifications-card" class="nav-item nav-link">Certifications</a>
+                <a href="#service" class="nav-item nav-link">Projects</a>
+                <a href="#blog" class="nav-item nav-link">Blog</a>
+                <a href="#contact" class="nav-item nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid bg-primary d-flex align-items-center mb-0 py-5" id="home" style="min-height: 100vh; padding-top: 120px;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 px-5 pl-lg-0 pb-5 pb-lg-0 d-flex align-items-center justify-content-center">
+                    <img class="img-fluid profile-img rounded-circle shadow-sm" src="IMAGE/profile.jpg" alt="Namithakrishna P Suresh">
+                </div>
+                <div class="col-lg-7 text-center text-lg-left">
+                    <h3 class="text-white font-weight-normal mb-3">Welcome to my Portfolio</h3>
+                    <h1 class="display-4 text-uppercase text-primary mb-2" style="-webkit-text-stroke: 1px #ffffff;">Namithakrishna P Suresh</h1>
+                    <h1 class="typed-text-output d-inline font-weight-lighter text-white"></h1>
+                    <div class="typed-text d-none">Software Developer, ML Enthusiast, Full Stack Developer</div>
+                    <p class="text-white mb-4">Passionate about creating innovative solutions through technology and specializing in AI/ML applications and full-stack development.</p>
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
+                        <a href="IMAGE/namithacv.pdf" class="btn btn-outline-light mr-4" download="namithakrishnapsuresh.pdf">
+                            <i class="far fa-file-alt mr-2"></i>Download Resume
+                        </a>
+                        <a href="https://github.com/Namikrishna" target="_blank" class="btn btn-light mr-4">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/namithakrishnasuresh/" target="_blank" class="btn btn-light">
+                            <i class="fab fa-linkedin-in mr-2"></i>LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-5 flip-card-section" id="flip-cards-container">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="text-primary font-weight-bold"> See my details.</h2>
+                </div>
+                
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="flip-card-container" id="about-card">
+                        <div class="flipper">
+                            <div class="flipper-face flipper-front">
+                                <h1 class="display-1 text-uppercase text-primary" style="-webkit-text-stroke: 1px #dee2e6;">ABOUT</h1>
+                                <h3 class="mt-3 text-secondary"> see Professional Overview</h3>
+                            </div>
+                            <div class="flipper-face flipper-back">
+                                <h3 class="text-primary">About Me</h3>
+                                <p class="text-justify">I am a results-driven Software Developer specializing in AI/ML and full-stack development. I build data-driven applications and deploy machine learning models to solve real-world problems. My focus areas are Python, Django, modern JavaScript frameworks, and production-ready ML pipelines.</p>
+
+                                <h5 class="mt-4 mb-2">Career Goals</h5>
+                                <p class="mb-3">I aim to design end-to-end ML-enabled products, ship scalable web services, and collaborate with cross-functional teams to deliver measurable business impact.</p>
+
+                                <h5 class="mt-3 mb-2">How I add value</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">Translate product requirements into scalable technical designs and high-fidelity prototypes; define APIs, data models and integration points.</li>
+                                    <li class="mb-1">Deliver production-ready software with automated unit/integration tests, CI/CD pipelines (GitHub Actions/Jenkins), containerization (Docker) and orchestration (Kubernetes); implement logging, monitoring and observability for reliable operations.</li>
+                                    <li class="mb-1">Build data pipelines, perform feature engineering, and develop & deploy ML models (MLOps) with model evaluation, A/B testing and performance monitoring to drive data-driven decisions.</li>
+                                    <li class="mb-1">Collaborate cross-functionally, lead code reviews, mentor teammates, and communicate technical trade-offs clearly to stakeholders.</li>
+                                </ul>
+
+                                <p class="mt-3">See the Project Showcase section for detailed case studies demonstrating these skills, technologies and measurable outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="flip-card-container" id="qualification-card">
+                        <div class="flipper">
+                            <div class="flipper-face flipper-front">
+                                <h1 class="display-1 text-uppercase text-primary" style="-webkit-text-stroke: 1px #dee2e6;">QUALITY</h1>
+                                <h3 class="mt-3 text-secondary"> see Education Details</h3>
+                            </div>
+                            <div class="flipper-face flipper-back">
+                                <h3 class="text-primary">My Education</h3>
+                                <div class="border-left border-primary pt-2 pl-4 ml-2">
+                                    <div class="position-relative mb-4">
+                                        <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                                        <h5 class="font-weight-bold mb-1">Master of Computer Applications (MCA)</h5>
+                                        <p class="mb-2"><strong>Marian College Kuttikkanam</strong> | <small>Current</small></p>
+                                        <p>Last Semester: 80% Score. Specialization in Advanced Software Development and AI/ML.</p>
+                                    </div>
+                                    <div class="position-relative mb-4">
+                                        <i class="far fa-dot-circle text-primary position-absolute" style="top: 2px; left: -32px;"></i>
+                                        <h5 class="font-weight-bold mb-1">Bachelor of Computer Applications (BCA)</h5>
+                                        <p class="mb-2"><strong>MES College Nedumkanam, MG University</strong> | <small>2020 - 2023</small></p>
+                                        <p>First Class with Distinction. Major Project: Online Agricultural Market.</p>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience card -->
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="flip-card-container" id="experience-card">
+                        <div class="flipper">
+                            <div class="flipper-face flipper-front">
+                                <h1 class="display-1 text-uppercase text-primary" style="-webkit-text-stroke: 1px #dee2e6;">EXPERIENCE</h1>
+                                <h3 class="mt-3 text-secondary">Click to view professional experience</h3>
+                            </div>
+                            <div class="flipper-face flipper-back">
+                                <h3 class="text-primary">Software Engineer Intern</h3>
+                                <p class="mb-1"><strong>Company:</strong> Techgentsia Software Technologies Ltd</p>
+                                <p class="mb-1"><strong>Location:</strong> First Floor, Infopark, Cherthala</p>
+                                <p class="mb-1"><strong>Role:</strong> Software Engineer Intern</p>
+                                <h5 class="mt-3 mb-2">Key contributions</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">Worked on feature development and bug fixes in web applications.</li>
+                                    <li class="mb-1">Implemented backend endpoints and assisted with integration testing.</li>
+                                    <li class="mb-1">Collaborated with the engineering team in Agile ceremonies and code reviews.</li>
+                                </ul>
+                                <p class="mt-3">If you'd like, I can add dates, specific projects you worked on there, or a link to the company's profile.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="flip-card-container" id="skill-card">
+                        <div class="flipper">
+                            <div class="flipper-face flipper-front">
+                                <h1 class="display-1 text-uppercase text-primary" style="-webkit-text-stroke: 1px #dee2e6;">SKILLS</h1>
+                                <h3 class="mt-3 text-secondary">view Technical Stack</h3>
+                            </div>
+                            <div class="flipper-face flipper-back">
+                                <h3 class="text-primary">Core Technical Skills</h3>
+                                <p class="mb-3">I demonstrate these skills through the project work linked in the Project Showcase. Key competencies include:</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><strong>Languages:</strong> Python, JavaScript (ES6+), SQL</li>
+                                            <li class="mb-2"><strong>Backend:</strong> Django, Flask, REST APIs</li>
+                                            <li class="mb-2"><strong>ML & Data:</strong> scikit-learn, pandas, NumPy, TensorFlow, Hugging Face</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><strong>Frontend & Tools:</strong> HTML5, CSS3/Bootstrap, React basics</li>
+                                            <li class="mb-2"><strong>Datastores & DevOps:</strong> PostgreSQL, Docker, Git, CI/CD</li>
+                                            <li class="mb-2"><strong>Other:</strong> Unit testing, code reviews, Agile workflows</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="flip-card-container" id="certifications-card">
+                        <div class="flipper">
+                            <div class="flipper-face flipper-front">
+                                <h1 class="display-1 text-uppercase text-primary" style="-webkit-text-stroke: 1px #dee2e6;">RECOGNITION</h1>
+                                <h3 class="mt-3 text-secondary">view Certifications</h3>
+                            </div>
+                            <div class="flipper-face flipper-back">
+                                <h3 class="text-primary">Certifications & Achievements</h3>
+                                <h5 class="mt-4 mb-3">Professional Certifications</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">NPTEL: Python for Data Science</li>
+                                    <li class="mb-2">AWS Certification: Certified Data Analytics – Foundational</li>
+                                    <li class="mb-2">UiPath Academy: RPA Developer Foundation</li>
+                                </ul>
+                                <h5 class="mt-4 mb-3">Competitive Achievements</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">HackerRank: Python (Intermediate) Badge</li>
+                                    <li class="mb-2">Unstop: AI/ML Hackathon Recognition</li>
+                                    <li class="mb-2">Kaggle: Competition medals & notebooks — <a href="https://www.kaggle.com/" target="_blank">View profile</a></li>
+                                </ul>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid pt-5 bg-white" id="service">
+        <div class="container">
+            <div class="position-relative d-flex align-items-center justify-content-center">
+                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Projects</h1>
+                <h1 class="position-absolute text-uppercase text-primary">Projects</h1>
+            </div>
+            <div class="row pb-3">
+                <!-- Project 1: AquaPredict -->
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title">AquaPredict</h4>
+                            <p class="card-text"><strong>Problem:</strong> Forecast household water usage to optimise supply and reduce waste.</p>
+                            <p class="card-text"><strong>My role:</strong> Lead developer — data cleaning, feature engineering, model training, and deployment.</p>
+                            <p class="card-text"><strong>Tech stack:</strong> Python, pandas, scikit-learn, Flask, PostgreSQL, Docker.</p>
+                            <p class="card-text"><strong>Result:</strong> A forecasting service with a REST API and a simple dashboard for visualising predictions.</p>
+                            <a href="https://github.com/Namikrishna" target="_blank" class="btn btn-outline-primary">View code on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: BookTracker -->
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title">BookTracker</h4>
+                            <p class="card-text"><strong>Problem:</strong> Help users track reading progress and manage book collections.</p>
+                            <p class="card-text"><strong>My role:</strong> Full-stack developer — built REST endpoints, authentication, and responsive front-end pages.</p>
+                            <p class="card-text"><strong>Tech stack:</strong> Django, Django REST Framework, Bootstrap, PostgreSQL.</p>
+                            <p class="card-text"><strong>Result:</strong> A responsive web app with user auth, progress tracking, and export features.</p>
+                            <a href="https://github.com/Namikrishna" target="_blank" class="btn btn-outline-primary">View code on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: VitaminShoppe -->
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title">VitaminShoppe</h4>
+                            <p class="card-text"><strong>Problem:</strong> Build an e-commerce platform for health supplements with secure transactions.</p>
+                            <p class="card-text"><strong>My role:</strong> Backend developer — product catalog, cart, and payment integration.</p>
+                            <p class="card-text"><strong>Tech stack:</strong> Django, Stripe, PostgreSQL, Docker.</p>
+                            <p class="card-text"><strong>Result:</strong> A secure prototype with product management and checkout flow.</p>
+                            <a href="https://github.com/Namikrishna" target="_blank" class="btn btn-outline-primary">View code on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: StoryGen / DigestBot combined showcase -->
+                <div class="col-lg-6 col-md-12 mb-5">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title">StoryGen & DigestBot</h4>
+                            <p class="card-text"><strong>Problem:</strong> Generate creative content and automate news summarisation.</p>
+                            <p class="card-text"><strong>My role:</strong> Research & implementation — prototyped language-generation models and automated scraping + summarisation pipelines.</p>
+                            <p class="card-text"><strong>Tech stack:</strong> Python, Transformers, BeautifulSoup, Flask.</p>
+                            <p class="card-text"><strong>Result:</strong> Working prototypes demonstrating generation and automated summarisation with scheduled jobs.</p>
+                            <a href="https://github.com/Namikrishna" target="_blank" class="btn btn-outline-primary">View code on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid pt-5 bg-white" id="blog">
+        <div class="container">
+            <div class="position-relative d-flex align-items-center justify-content-center">
+                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Blog</h1>
+                <h1 class="position-absolute text-uppercase text-primary">Latest Blog</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <div class="position-relative mb-4">
+                        <img class="img-fluid rounded w-100" src="IMAGE/ai.jpg" alt="AI Illustration">
+                    </div>
+                    <h5>Artificial Intelligence (AI) empowers machines to perform tasks requiring human-like intelligence, such as learning and language processing.</h5>
+                </div>
+                <div class="col-lg-4 mb-5">
+                    <div class="position-relative mb-4">
+                        <img class="img-fluid rounded w-100" src="IMAGE/ds.jpg" alt="Data Science Illustration">
+                    </div>
+                    <h5>Data Science involves analyzing and interpreting complex data to uncover valuable insights and inform decision-making.</h5>
+                </div>
+                <div class="col-lg-4 mb-5">
+                    <div class="position-relative mb-4">
+                        <a href="nlp-post.html"><img class="img-fluid rounded w-100" src="IMAGE/nlp.jpg" alt="Natural Language Processing"></a>
+                    </div>
+                    <h5><a href="nlp-post.html" class="text-dark">Natural Language Processing: Turning Text into Insight</a></h5>
+                    <p class="text-muted">An approachable introduction to NLP techniques, applications, and a simple example you can try.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-fluid py-5 bg-white" id="contact">
+        <div class="container">
+            <div class="position-relative d-flex align-items-center justify-content-center">
+                <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Contact</h1>
+                <h1 class="position-absolute text-uppercase text-primary">Contact Me</h1>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form text-center">
+                        <div id="success"></div>
+                        <form name="sentMessage" id="contactForm" novalidate="novalidate">
+                            <div class="form-row">
+                                <div class="control-group col-sm-6">
+                                    <input type="text" class="form-control p-4" id="name" placeholder="Your Name"
+                                        required="required" data-validation-required-message="Please enter your name" />
+                                    <p class="help-block text-danger"></p>
+                                </div>
+                                <div class="control-group col-sm-6">
+                                    <input type="email" class="form-control p-4" id="email" placeholder="Your Email"
+                                        required="required" data-validation-required-message="Please enter your email" />
+                                    <p class="help-block text-danger"></p>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <input type="text" class="form-control p-4" id="subject" placeholder="Subject"
+                                    required="required" data-validation-required-message="Please enter a subject" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div class="control-group">
+                                <textarea class="form-control py-3 px-4" rows="5" id="message" placeholder="Message"
+                                    required="required"
+                                    data-validation-required-message="Please enter your message"></textarea>
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline-primary" type="submit" id="sendMessageButton">Send
+                                    Message</button>
+                                <!-- Testimonials -->
+                                <div class="container-fluid py-5 bg-white" id="testimonials">
+                                    <div class="container">
+                                        <div class="position-relative d-flex align-items-center justify-content-center">
+                                            <h1 class="display-1 text-uppercase text-white" style="-webkit-text-stroke: 1px #dee2e6;">Testimonials</h1>
+                                            <h1 class="position-absolute text-uppercase text-primary">What people say</h1>
+                                        </div>
+                                        <div class="row pt-4">
+                                            <div class="col-md-6 mb-4">
+                                                <div class="card border-0 shadow-sm p-4">
+                                                    <p class="mb-2">"Namitha delivered high-quality ML features on time and communicated technical trade-offs clearly. The model improved accuracy and reduced manual effort."</p>
+                                                    <p class="mb-0 font-weight-bold">— Jane Doe, Product Manager</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-4">
+                                                <div class="card border-0 shadow-sm p-4">
+                                                    <p class="mb-2">"A great collaborator: well-structured code, thoughtful design, and speedy iterations during sprints."</p>
+                                                    <p class="mb-0 font-weight-bold">— John Smith, Engineering Lead</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
+    <a href="#" class="btn btn-outline-dark px-0 back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/enhanced-scroll.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select all front faces (the clickable title area)
+            const frontFaces = document.querySelectorAll('.flipper-front');
+            // Select all back buttons
+            const backButtons = document.querySelectorAll('.btn-flip-back');
+
+            // Function to handle the flip logic
+            function toggleFlip(targetElement) {
+                // Find the parent container that holds the 'flipped' class
+                const container = targetElement.closest('.flip-card-container');
+                if (container) {
+                    container.classList.toggle('flipped');
+                }
+            }
+
+            // 1. Add click listener to all front faces (titles)
+            frontFaces.forEach(front => {
+                front.addEventListener('click', function() {
+                    // Trigger the flip when the front is clicked
+                    toggleFlip(this);
+                });
+            });
+
+            // 2. Add click listener to all 'Back' buttons
+            backButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent click from bubbling up and causing an accidental flip
+                    // Trigger the flip back when the button is clicked
+                    const targetId = this.getAttribute('data-target');
+                    const targetContainer = document.querySelector(targetId);
+                    if (targetContainer) {
+                        targetContainer.classList.remove('flipped');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

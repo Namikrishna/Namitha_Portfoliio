@@ -1,0 +1,264 @@
+/********** Root Variables **********/
+:root {
+    --primary: #0BCEAF;
+    --secondary: #444444;
+    --light: #FFFFFF;
+    --dark: #212121;
+}
+
+/********** Base Styles **********/
+body {
+    background-color: var(--light) !important;
+    color: var(--dark);
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/********** Common Styles **********/
+.section-title {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.section-title h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.section-title .typed-text-output {
+    font-size: 24px;
+}
+
+.container-fluid {
+    padding: 60px 0;
+}
+
+/********** Navigation **********/
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 999;
+    padding: 15px 0;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    padding: 20px 15px;
+    color: var(--dark);
+    font-weight: 500;
+    outline: none;
+}
+
+/********** Header Section **********/
+#home {
+    min-height: 100vh;
+    padding-top: 120px;
+}
+
+.display-3 {
+    font-size: 3rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+}
+
+.text-uppercase {
+    letter-spacing: 1px;
+}
+
+/********** About Section **********/
+#about {
+    padding-top: 100px;
+}
+
+.about-text {
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/********** Skills Section **********/
+.skill {
+    margin-bottom: 30px;
+    padding: 30px;
+    background: var(--light);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.skill h6 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.progress {
+    height: 7px;
+    margin-bottom: 20px;
+}
+
+/********** Projects Section **********/
+.service-item {
+    height: 100%;
+    padding: 30px 20px;
+    margin-bottom: 30px;
+    background: var(--light);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.service-item h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    word-wrap: break-word;
+}
+
+.service-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/********** Certifications Section **********/
+.certification-item {
+    height: 100%;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: var(--light);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.certification-item h5 {
+    font-size: 18px;
+    margin: 15px 0;
+    word-wrap: break-word;
+}
+
+/********** Blog Section **********/
+#blog .col-lg-4 {
+    margin-bottom: 30px;
+}
+
+#blog h5 {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 15px;
+    text-align: justify;
+}
+
+/********** Contact Section **********/
+.contact-form {
+    padding: 30px;
+    background: var(--light);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form .form-control {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+/********** Responsive Design **********/
+@media (max-width: 1200px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link {
+        padding: 10px 15px;
+    }
+    
+    .display-3 {
+        font-size: 2rem;
+    }
+    
+    #home {
+        padding-top: 100px;
+    }
+    
+    .section-title h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .navbar-nav {
+        padding-top: 15px;
+    }
+    
+    .display-3 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title h1 {
+        font-size: 28px;
+    }
+    
+    .about-text {
+        margin-top: 30px;
+    }
+}
+
+/* Fix for overlapping text in headers */
+.position-relative {
+    margin-bottom: 50px;
+}
+
+.position-relative h1.display-1 {
+    font-size: 60px;
+    opacity: 0.1;
+    margin-bottom: 0;
+}
+
+.position-relative h1.position-absolute {
+    font-size: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    text-align: center;
+}
+
+/* Fix for skill bars */
+.skill .progress-bar {
+    width: 0;
+    transition: 2s ease;
+}
+
+/* Fix for project cards */
+.row.pb-3 {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col-lg-4 {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* Navigation spacing fix */
+.navbar-nav {
+    margin-left: auto;
+}
+
+/* Image responsiveness */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Footer alignment */
+.footer {
+    text-align: center;
+    padding: 25px 0;
+}
+
+/* Back to top button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+}
