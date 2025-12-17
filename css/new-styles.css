@@ -1,0 +1,164 @@
+/********** Root Variables **********/
+:root {
+    --primary: #0BCEAF;
+    --secondary: #444444;
+    --light: #FFFFFF;
+    --dark: #212121;
+}
+
+/********** Base Styles **********/
+body {
+    background-color: var(--light) !important;
+    color: var(--dark);
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/********** Navigation **********/
+.navbar {
+    background-color: var(--light) !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-light .navbar-nav .nav-link {
+    padding: 25px 15px;
+    color: var(--dark);
+    font-weight: 500;
+    outline: none;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--primary);
+}
+
+/********** Header Section **********/
+#home {
+    background: linear-gradient(rgba(11, 206, 175, 0.9), rgba(11, 206, 175, 0.9));
+    padding-top: 90px;
+}
+
+.typed-text-output {
+    color: var(--light) !important;
+}
+
+/********** About Section **********/
+.container-fluid {
+    background-color: var(--light);
+}
+
+/********** Skills Section **********/
+.skill {
+    background: var(--light);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.progress {
+    background: #e9ecef;
+    height: 5px;
+}
+
+.progress .progress-bar {
+    background: var(--primary);
+    transition: width 2s;
+}
+
+/********** Projects Section **********/
+#service {
+    background-color: var(--light);
+}
+
+.service-item {
+    background: var(--light);
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    transition: all .5s;
+}
+
+.service-item:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+/********** Certifications Section **********/
+#certifications {
+    background-color: var(--light);
+}
+
+.certification-item {
+    background: var(--light);
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/********** Contact Section **********/
+.contact-form {
+    background: var(--light);
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form .form-control {
+    background: var(--light);
+    border: 1px solid #dee2e6;
+}
+
+/********** Buttons **********/
+.btn {
+    border-radius: 35px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: #0ab69e;
+    border-color: #0ab69e;
+}
+
+/********** Dark Mode **********/
+[data-theme="dark"] {
+    --primary: #0BCEAF;
+    --secondary: #FFFFFF;
+    --light: #212121;
+    --dark: #FFFFFF;
+}
+
+[data-theme="dark"] body {
+    background-color: var(--light) !important;
+    color: var(--dark);
+}
+
+/********** Responsive Design **********/
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link {
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .header-text {
+        text-align: center;
+    }
+}
+
+/* Additional fixes */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.section-title h1 {
+    color: var(--dark);
+}
+
+.text-white {
+    color: #FFFFFF !important;
+}
